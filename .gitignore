@@ -1,0 +1,7 @@
+# Remove folders
+Linear Algebra/*
+Calculus/*
+
+## Exclude files
+!Linear Algebra/Linear_Algebra.md
+!Calculus/Calculus.md
