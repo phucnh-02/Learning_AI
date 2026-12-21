@@ -47,8 +47,8 @@ $$
 | **Zero matrix** $0$ | all entries are $0$ | $\begin{bmatrix}0&0\\0&0\end{bmatrix}$ |
 | **Diagonal** | square, $a_{ij}=0$ for all $i\neq j$ (diagonal entries may be $0$ or not) | $\mathrm{diag}(1,4,-2)$ |
 | **Identity** $I_n$ | diagonal with $a_{ii}=1$ | $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ |
-| **Upper triangular** | square, $a_{ij}=0$ for all $i>j$ | $\begin{bmatrix}1&2&3\\0&2&4\\0&0&8\end{bmatrix}$ |
-| **Lower triangular** | square, $a_{ij}=0$ for all $i<j$ | $\begin{bmatrix}1&0&0\\1&2&0\\2&3&8\end{bmatrix}$ |
+| **Upper triangular** | square, $a_{ij}=0$ for all $i\gt j$ | $\begin{bmatrix}1&2&3\\0&2&4\\0&0&8\end{bmatrix}$ |
+| **Lower triangular** | square, $a_{ij}=0$ for all $i\lt j$ | $\begin{bmatrix}1&0&0\\1&2&0\\2&3&8\end{bmatrix}$ |
 | **Column matrix** | only one column ($m\times1$) | $\begin{bmatrix}a_1\\ \vdots\\a_m\end{bmatrix}$ |
 | **Row matrix** | only one row ($1\times n$) | $\begin{bmatrix}a_1&\dots&a_n\end{bmatrix}$ |
 | **Symmetric** | $A=A^T$, i.e. $a_{ij}=a_{ji}$ | $\begin{bmatrix}1&2&5\\2&7&4\\5&4&0\end{bmatrix}$ |
@@ -61,7 +61,7 @@ Remark: every diagonal matrix is both upper and lower triangular.
 - **Transpose:** for $A=(a_{ij})_{m\times n}$, $A^T=(b_{ij})_{n\times m}$ with $b_{ij}=a_{ji}$ (rows become columns).
 
 $$
-A=\begin{bmatrix}1&2&5\\-9&7&4\end{bmatrix}\;\Rightarrow\;A^T=\begin{bmatrix}1&-9\\2&7\\5&4\end{bmatrix}
+A=\begin{bmatrix}1&2&5\\-9&7&4\end{bmatrix}\quad\Rightarrow\quad A^T=\begin{bmatrix}1&-9\\2&7\\5&4\end{bmatrix}
 $$
 
 ---
@@ -71,7 +71,7 @@ $$
 ### 2.1 Addition and scalar multiplication
 
 - **Sum** (same size only): $A+B=(a_{ij}+b_{ij})_{m\times n}$.
-- **Scalar multiple:** $cA=(c\,a_{ij})_{m\times n}$. Also $-A=(-1)A$ and $A-B=A+(-1)B$.
+- **Scalar multiple:** $cA=(ca_{ij})_{m\times n}$. Also $-A=(-1)A$ and $A-B=A+(-1)B$.
 
 **Properties** (for $A,B,C\in M_{m\times n}$, $a,b\in\mathbb{R}$):
 
@@ -79,7 +79,7 @@ $$
 |---|---|
 | $A+B=B+A$ | $(a+b)A=aA+bA$ |
 | $(A+B)+C=A+(B+C)$ | $a(A+B)=aA+aB$ |
-| $0+A=A=A+0$ | $1\cdot A=A$, $\;0\cdot A=0$, $\;a\cdot 0=0$ |
+| $0+A=A=A+0$ | $1\cdot A=A$, $0\cdot A=0$, $a\cdot 0=0$ |
 | | $a(bA)=(ab)A$ |
 
 ### 2.2 Matrix multiplication
@@ -106,9 +106,7 @@ $$
 ### 2.3 Matrix powers and matrix polynomials
 
 - For square $A$: $A^k=\underbrace{A\cdot A\cdots A}_{k\text{ times}}$, with convention $A^0=I$.
-- For $P(x)=a_kx^k+\dots+a_1x+a_0$ and square $A$:
-  $$P(A)=a_kA^k+\dots+a_1A+a_0 I.$$
-  (Note the constant term becomes $a_0 I$.)
+- For $P(x)=a_kx^k+\dots+a_1x+a_0$ and square $A$, define $P(A)=a_kA^k+\dots+a_1A+a_0I$. (Note the constant term becomes $a_0I$.)
 
 **Proof technique - induction on the power** (example): for $A=\begin{bmatrix}1&1\\1&1\end{bmatrix}$ compute $A^2,A^3,\dots$, guess $A^n=2^{n-1}A$, then prove: base $n=1$ is trivial; if $A^k=2^{k-1}A$ then $A^{k+1}=A^kA=2^{k-1}A^2=2^{k-1}\cdot 2A=2^kA$.
 
@@ -142,12 +140,25 @@ $$
 
 - $M_{ik}$ = the $(n-1)\times(n-1)$ matrix obtained from $A$ by **deleting row $i$ and column $k$**.
 - **Cofactor** (algebraic complement) of $a_{ik}$: $A_{ik}=(-1)^{i+k}\det(M_{ik})$.
-- **Expansion along row $i$:**
-  - For each fixed i, $1 \leq i \leq n$, then: $$\det(A)=a_{i1}A_{i1}+a_{i2}A_{i2}+\dots+a_{in}A_{in}=\sum_{k=1}^{n}a_{ik}A_{ik}.$$
-- **Expansion along column $j$** (gives the same value):
-  - For each fixed j, $1 \leq j \leq n$, then:  $$\det(A)=a_{1j}A_{1j}+a_{2j}A_{2j}+\dots+a_{nj}A_{nj}=\sum_{k=1}^{n}a_{kj}A_{kj}.$$
 
-Sign pattern $(-1)^{i+k}$ (checkerboard): $\begin{bmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{bmatrix}$.
+**Expansion along row $i$** (for each fixed $i$, $1\le i\le n$):
+
+$$
+\det(A)=a_{i1}A_{i1}+a_{i2}A_{i2}+\dots+a_{in}A_{in}=\sum_{k=1}^{n}a_{ik}A_{ik}.
+$$
+
+**Expansion along column $j$** (for each fixed $j$, $1\le j\le n$; gives the same value):
+
+$$
+\det(A)=a_{1j}A_{1j}+a_{2j}A_{2j}+\dots+a_{nj}A_{nj}=\sum_{k=1}^{n}a_{kj}A_{kj}.
+$$
+
+Sign pattern $(-1)^{i+k}$ (checkerboard):
+
+$$
+\begin{bmatrix}+&-&+&-\\-&+&-&+\\+&-&+&-\\-&+&-&+\end{bmatrix}
+$$
+
 **Tip:** expand along the row/column with the most zeros.
 
 ### 3.3 Triangular matrices
@@ -159,38 +170,27 @@ Example: $\det\begin{bmatrix}2&4&1&2\\0&1&5&-1\\0&0&-3&1\\0&0&0&6\end{bmatrix}=2
 
 *Every property stated for rows also holds for columns.*
 
-1. For any square matrix $A$, the determinant is invariant under transposition; that is,
-   $$|A^T| = |A| \quad (\text{or } \det(A^T) = \det(A)).$$
-
+1. For any square matrix $A$, the determinant is invariant under transposition: $\det(A^T)=\det(A)$, also written $|A^T|=|A|$.
 2. Let $A$ be a square matrix. If any of the following conditions holds:
    1. $A$ has a zero row (or column);
    2. $A$ has two identical rows (or columns);
    3. one row (or column) of $A$ is a scalar multiple of another row (or column);
 
-   then $\det(A) = 0$.
-
+   then $\det(A)=0$.
 3. Let $A$ and $B$ be square matrices of the same order.
-   1. Let $B$ be the matrix obtained from $A$ by interchanging two rows (or columns) of $A$. Then
-   $$\det(B) = -\det(A).$$
-   2. Let $B$ be the matrix obtained from $A$ by multiplying a row (or column) of $A$ by a scalar $c$. Then
-   $$\det(B) = c\det(A).$$
-
-4. Let $A$ be an $n \times n$ matrix and $c \in \mathbb{R}$. Then
-   $$\det(cA) = c^n \det(A).$$
-
-5. The determinant of a matrix remains unchanged if a scalar multiple of one row (or column) is added to another row (or column).
-
-6. Let $A$ and $B$ be $n \times n$ matrices. Then
-   $$\det(AB) = \det(A)\det(B).$$
-
+   1. If $B$ is obtained from $A$ by interchanging two rows (or columns), then $\det(B)=-\det(A)$.
+   2. If $B$ is obtained from $A$ by multiplying a row (or column) by a scalar $c$, then $\det(B)=c\det(A)$.
+4. Let $A$ be an $n\times n$ matrix and $c\in\mathbb{R}$. Then $\det(cA)=c^n\det(A)$.
+5. The determinant remains unchanged if a scalar multiple of one row (or column) is added to another row (or column).
+6. Let $A$ and $B$ be $n\times n$ matrices. Then $\det(AB)=\det(A)\det(B)$.
 
 **Effect of elementary row/column operations on the determinant**
 
 | Operation | Notation | Effect |
 |---|---|---|
 | Swap rows $i,j$ | $h_i\leftrightarrow h_j$ | $\det \mapsto -\det$ |
-| Multiply row $i$ by $c$ | $h_i\to c\,h_i$ | $\det \mapsto c\det$ |
-| Add $c\cdot$(row $i$) to row $j$ | $h_j\to h_j+c\,h_i$ | $\det$ unchanged |
+| Multiply row $i$ by $c$ | $h_i\to ch_i$ | $\det \mapsto c\det$ |
+| Add $c\cdot$(row $i$) to row $j$ | $h_j\to h_j+ch_i$ | $\det$ unchanged |
 
 ### 3.5 How to compute a determinant
 
@@ -211,7 +211,7 @@ $$
 - *Method 1 - recurrence:* split the last column as a sum of two columns, giving $D_n=D_{n-1}+a_nb_n$; unroll down to $D_1=1+a_1b_1$.
 - *Method 2 - split into a sum:* write each column as (type-1 column) + (type-2 column), expand into $2^n$ determinants. Those with $\ge2$ type-2 columns vanish (proportional columns); those with exactly one type-2 column (column $i$) give $a_ib_i$; the one with none gives $1$.
 
-**Matrix $A=(\sin(a_i+a_j))_{n\times n}$ - write as a product.** Since $\sin(a_i+a_j)=\sin a_i\cos a_j+\cos a_i\sin a_j$, $A=S\,T$ where $S$ has rows $(\sin a_i,\ \cos a_i,0,\dots,0)$ and $T$ has first two rows $(\cos a_j)_j$ and $(\sin a_j)_j$, rest zero. Using $\det(AB)=\det A\det B$:
+**Matrix $A=(\sin(a_i+a_j))_{n\times n}$ - write as a product.** Since $\sin(a_i+a_j)=\sin a_i\cos a_j+\cos a_i\sin a_j$, $A=ST$ where $S$ has rows $(\sin a_i, \cos a_i,0,\dots,0)$ and $T$ has first two rows $(\cos a_j)_j$ and $(\sin a_j)_j$, rest zero. Using $\det(AB)=\det A\det B$:
 
 $$
 \det A=\begin{cases}0,&n\ge3\\-\sin^2(a_1-a_2),&n=2\\\sin 2a_1,&n=1\end{cases}
@@ -225,13 +225,13 @@ $$
 
 - A **sub-matrix of order $k$** of $A$ ($m\times n$) is formed by the entries at the intersection of any $k$ rows and $k$ columns.
 - Its determinant is a **minor of order $k$**.
-- Example: in $A=\begin{bmatrix}1&1&2&3&-4\\0&2&3&0&1\\0&0&3&0&1\\0&0&0&0&0\end{bmatrix}$, rows $\{1,2\}$ and columns $\{2,4\}$ give $\begin{bmatrix}1&3\\2&0\end{bmatrix}$.
+- Example: in $A=\begin{bmatrix}1&1&2&3&-4\\0&2&3&0&1\\0&0&3&0&1\\0&0&0&0&0\end{bmatrix}$, rows $\lbrace 1,2\rbrace$ and columns $\lbrace 2,4\rbrace$ give $\begin{bmatrix}1&3\\2&0\end{bmatrix}$.
 
 ### 4.2 Definition (via minors)
 
 For $A\neq0$, $\operatorname{rank}(A)=r(A)$ is the **largest order of a non-zero minor** of $A$. Convention: $r(0)=0$.
 
-Equivalently: $r(A)=k$ if $A$ has a non-zero minor of order $k$ **and** all minors of order $>k$ are $0$. (Clearly $r(A)\le\min(m,n)$.)
+Equivalently: $r(A)=k$ if $A$ has a non-zero minor of order $k$ **and** all minors of order $\gt k$ are $0$. (Clearly $r(A)\le\min(m,n)$.)
 
 ### 4.3 Bordering-minor method
 
@@ -245,7 +245,7 @@ Equivalently: $r(A)=k$ if $A$ has a non-zero minor of order $k$ **and** all mino
 
 - Square $A$ of order $n$: 
   - $\det(A)\neq0\iff r(A)=n$; 
-  - $\det(A)=0\iff r(A)<n$.
+  - $\det(A)=0\iff r(A)\lt n$.
 - $r(A)=r(A^T)$.
 
 ### 4.5 Echelon form (row-echelon)
@@ -262,8 +262,8 @@ Not echelon: $\begin{bmatrix}0&0\\1&2\end{bmatrix}$ (zero row on top), $\begin{b
 **Elementary operations** (on rows; the same on columns):
 
 1. swap two rows: $h_i\leftrightarrow h_j$
-2. multiply a row by $a\neq0$: $h_i\to a\,h_i$
-3. add a multiple of a row to another: $h_i\to h_i+a\,h_j$
+2. multiply a row by $a\neq0$: $h_i\to ah_i$
+3. add a multiple of a row to another: $h_i\to h_i+ah_j$
 
 **Theorem.**
 1. Elementary operations **do not change the rank**.
@@ -283,7 +283,11 @@ Not echelon: $\begin{bmatrix}0&0\\1&2\end{bmatrix}$ (zero row on top), $\begin{b
 ### 5.1 Definition
 
 A square matrix $A$ of order $n$ is **invertible** (non-singular) if there is a square matrix $B$ of order $n$ with
-$$AB=BA=I.$$
+
+$$
+AB=BA=I.
+$$
+
 Then $B=A^{-1}$ is the **inverse** of $A$. A square matrix that is not invertible is **singular**.
 
 Example: $\begin{bmatrix}1&3\\2&5\end{bmatrix}^{-1}=\begin{bmatrix}-5&3\\2&-1\end{bmatrix}$.
@@ -311,22 +315,70 @@ Example: $\begin{bmatrix}1&3\\2&5\end{bmatrix}^{-1}=\begin{bmatrix}-5&3\\2&-1\en
 If at some step the **left block gets a zero row**, $A$ is **not invertible**.
 
 #### 5.4.1 Examples
-1. *Invertible:* $A=\begin{bmatrix}1&2&3\\0&1&1\\0&2&1\end{bmatrix}$ 
-   1. Let $\overline{A}=[A \mid I]=\left[\begin{array}{ccc|ccc}1&2&3 & 1&0&0\\0&1&1 & 0&1&0\\0&2&1 & 0&0&1\end{array}\right]$. 
-   2. After $h_3 \to h_3-2h_2$: $\overline{A} = \left[\begin{array}{ccc|ccc}1&2&3 & 1&0&0\\0&1&1 & 0&1&0\\0&0&-1 & 0&-2&1\end{array}\right]$.
-   3. After $h_1 \to h_1+3h_3$, $h_2 \to h_2+h_3$: $\overline{A} = \left[\begin{array}{ccc|ccc}1&2&0 & 1&-6&3\\0&1&0 & 0&-1&1\\0&0&-1 & 0&-2&1\end{array}\right]$.
-   4. After $h_1 \to h_1-2h_2$, $h_3 \to -h_3$: $\overline{A} = \left[\begin{array}{ccc|ccc}1&0&0 & 1&-4&1\\0&1&0 & 0&-1&1\\0&0&1 & 0&2&-1\end{array}\right] = [I \mid A^{-1}]$.
-   
-   Conclusion: $A^{-1} = \begin{bmatrix}1&-4&1\\0&-1&1\\0&2&-1\end{bmatrix}$.
+
+**Example 1 (invertible).** Let
+
+$$
+A=\begin{bmatrix}1&2&3\\0&1&1\\0&2&1\end{bmatrix}.
+$$
+
+*Step 1.* Form the augmented matrix $[A\mid I]$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&1&1&0&1&0\\0&2&1&0&0&1\end{array}\right]
+$$
+
+*Step 2.* After $h_3\to h_3-2h_2$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&2&3&1&0&0\\0&1&1&0&1&0\\0&0&-1&0&-2&1\end{array}\right]
+$$
+
+*Step 3.* After $h_1\to h_1+3h_3$ and $h_2\to h_2+h_3$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&2&0&1&-6&3\\0&1&0&0&-1&1\\0&0&-1&0&-2&1\end{array}\right]
+$$
+
+*Step 4.* After $h_1\to h_1-2h_2$ and $h_3\to -h_3$ the left block is $I$, i.e. $[I\mid A^{-1}]$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&0&0&1&-4&1\\0&1&0&0&-1&1\\0&0&1&0&2&-1\end{array}\right]
+$$
+
+*Conclusion:*
+
+$$
+A^{-1}=\begin{bmatrix}1&-4&1\\0&-1&1\\0&2&-1\end{bmatrix}.
+$$
 
 ---
 
-2. *Singular:* $A=\begin{bmatrix}1&-1&2\\3&-3&1\\2&-2&-1\end{bmatrix}$ 
-   1. Let $\overline{A}=[A \mid I]=\left[\begin{array}{ccc|ccc}1&-1&2 & 1&0&0\\3&-3&1 & 0&1&0\\2&-2&-1 & 0&0&1\end{array}\right]$. 
-   2. After $h_2 \to h_2-3h_1$, $h_3 \to h_3-2h_1$: $\overline{A} = \left[\begin{array}{ccc|ccc}1&-1&2 & 1&0&0\\0&0&-5 & -3&1&0\\0&0&-5 & -2&0&1\end{array}\right]$.
-   3. After $h_3 \to h_3-h_2$: $\overline{A} = \left[\begin{array}{ccc|ccc}1&-1&2 & 1&0&0\\0&0&-5 & -3&1&0\\0&0&0 & 1&-1&1\end{array}\right]$.
-   
-   Conclusion: The left block has a zero row, so $A^{-1}$ does not exist (columns 1 and 2 are proportional, so $\det A=0$).
+**Example 2 (singular).** Let
+
+$$
+A=\begin{bmatrix}1&-1&2\\3&-3&1\\2&-2&-1\end{bmatrix}.
+$$
+
+*Step 1.* Form the augmented matrix $[A\mid I]$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&-1&2&1&0&0\\3&-3&1&0&1&0\\2&-2&-1&0&0&1\end{array}\right]
+$$
+
+*Step 2.* After $h_2\to h_2-3h_1$ and $h_3\to h_3-2h_1$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&-1&2&1&0&0\\0&0&-5&-3&1&0\\0&0&-5&-2&0&1\end{array}\right]
+$$
+
+*Step 3.* After $h_3\to h_3-h_2$:
+
+$$
+\left[\begin{array}{ccc|ccc}1&-1&2&1&0&0\\0&0&-5&-3&1&0\\0&0&0&1&-1&1\end{array}\right]
+$$
+
+*Conclusion:* the left block has a zero row, so $A^{-1}$ does not exist (columns 1 and 2 are proportional, so $\det A=0$).
 
 
 ### 5.5 Method 2 - adjugate (adjoint) formula
@@ -354,17 +406,20 @@ $$
 \det(A^{-1}) = \frac{1}{\det(A)}.
 $$
 
-Hence, $A\,\operatorname{adj}(A) = \det(A)\,I$, or equivalently, $\operatorname{adj}(A) = \det(A)\,A^{-1}$.
+Hence, $A\operatorname{adj}(A) = \det(A)I$, or equivalently, $\operatorname{adj}(A) = \det(A)A^{-1}$.
 
 **Shortcut for $2\times2$:**
+
 $$
 \begin{bmatrix}a&b\\c&d\end{bmatrix}^{-1}=\frac{1}{ad-bc}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}.
 $$
+
 (Swap the diagonal, negate the off-diagonal, divide by the determinant.)
 
 ---
 
 Example, given the matrix:
+
 $$
 A = \begin{bmatrix}
 2 & 0 & 1 \\
@@ -387,6 +442,7 @@ Since $\det(A) = -3 \neq 0$, the matrix $A$ is invertible.
 - $A_{31} = +\begin{vmatrix} 0 & 1 \\ 1 & 2 \end{vmatrix} = -1$, $\quad A_{32} = -\begin{vmatrix} 2 & 1 \\ -1 & 2 \end{vmatrix} = -5$, $\quad A_{33} = +\begin{vmatrix} 2 & 0 \\ -1 & 1 \end{vmatrix} = 2$
 
 3. **Form the adjugate matrix and compute the inverse:** Let $C = [A_{ij}]$ be the cofactor matrix.
+
 $$
 C = \begin{bmatrix}
 1 & 11 & -5 \\
@@ -396,6 +452,7 @@ C = \begin{bmatrix}
 $$
 
 The adjugate matrix $\operatorname{adj}(A)$ is the transpose of $C$:
+
 $$
 \operatorname{adj}(A) = C^T = \begin{bmatrix}
 1 & 1 & -1 \\
@@ -405,6 +462,7 @@ $$
 $$
 
 Finally, the inverse matrix $A^{-1}$ is given by:
+
 $$
 A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A) = -\frac{1}{3} \begin{bmatrix}
 1 & 1 & -1 \\
