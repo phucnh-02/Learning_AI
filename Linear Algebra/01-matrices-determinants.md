@@ -235,7 +235,7 @@ Example:
 D_n = \begin{vmatrix}
 1 + a_1 b_1 & a_1 b_2 & \cdots & a_1 b_n \\
 a_2 b_1 & 1 + a_2 b_2 & \cdots & a_2 b_n \\
-\vdots & & \ddots & \vdots \\
+\vdots & \vdots & \ddots & \vdots \\
 a_n b_1 & a_n b_2 & \cdots & 1 + a_n b_n
 \end{vmatrix} = 1 + a_1 b_1 + a_2 b_2 + \dots + a_n b_n .
 ```
@@ -523,13 +523,13 @@ A = \begin{bmatrix} 1 & -1 & 2 \\ 3 & -3 & 1 \\ 2 & -2 & -1 \end{bmatrix}.
 
 *Step 2.* After $`h_2 \to h_2 - 3h_1`$ and $`h_3 \to h_3 - 2h_1`$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & -1 & 2 & 1 & 0 & 0 \\
 0 & 0 & -5 & -3 & 1 & 0 \\
 0 & 0 & -5 & -2 & 0 & 1
 \end{array}\right]
-```
+``` -->
 
 ```math
 \left[\begin{matrix}

@@ -80,11 +80,32 @@ are equivalent: both have solution set $`\{(3,-1)\}`$.
 **Definition 2.1.9.** For system (1) define
 
 ```math
-A = \begin{bmatrix} a_{11} & \cdots & a_{1n} \\ \vdots & & \vdots \\ a_{m1} & \cdots & a_{mn} \end{bmatrix} \quad (\text{coefficient matrix}),
+A = \begin{bmatrix} 
+a_{11} & \cdots & a_{1n} \\ 
+\vdots & \ddots & \vdots \\ 
+a_{m1} & \cdots & a_{mn} 
+\end{bmatrix} \quad (\text{coefficient matrix}),
+
 ```
 
 ```math
-\overline{A} = \left[\begin{array}{ccc|c} a_{11} & \cdots & a_{1n} & b_1 \\ \vdots & & \vdots & \vdots \\ a_{m1} & \cdots & a_{mn} & b_m \end{array}\right] \quad (\text{augmented matrix}),
+% \overline{A} = 
+% \left[\begin{array}{ccc|c} 
+% a_{11} & \cdots & a_{1n} & b_1 \\ 
+% \vdots & \ddots & \vdots & \vdots \\ 
+% a_{m1} & \cdots & a_{mn} & b_m 
+% \end{array}\right] \quad (\text{augmented matrix}),
+
+\overline{A} = \left[
+\begin{matrix} 
+a_{11} & \cdots & a_{1n} \\ 
+\vdots & \ddots & \vdots \\ 
+a_{m1} & \cdots & a_{mn} 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix} 
+b_1 \\ \vdots \\ b_m 
+\end{matrix}\right] \quad (\text{augmented matrix}),
 ```
 
 ```math
@@ -112,12 +133,28 @@ x_1 + x_2 + x_3 = 1 \\
 has augmented matrix and matrix form
 
 ```math
-\overline{A} = \left[\begin{array}{ccc|c} 1 & 1 & 1 & 1 \\ 2 & 3 & 4 & 2 \\ 4 & 2 & 0 & 3 \end{array}\right],
-\qquad
+% \overline{A} = 
+% \left[\begin{array}{ccc|c} 
+% 1 & 1 & 1 & 1 \\ 
+% 2 & 3 & 4 & 2 \\ 
+% 4 & 2 & 0 & 3 
+% \end{array}\right],
+
+\overline{A} = \left[
+\begin{matrix} 
+1 & 1 & 1 \\ 
+2 & 3 & 4 \\ 
+4 & 2 & 0
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix} 
+1 \\ 2 \\ 3 
+\end{matrix}\right] \quad (\text{augmented matrix}),
+\quad
 \begin{bmatrix} 1 & 1 & 1 \\ 2 & 3 & 4 \\ 4 & 2 & 0 \end{bmatrix}
 \begin{bmatrix} x_1 \\ x_2 \\ x_3 \end{bmatrix}
 =
-\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix}.
+\begin{bmatrix} 1 \\ 2 \\ 3 \end{bmatrix} \quad (\text{matrix form}).
 ```
 
 > **ML note:** $AX=B$ is the central object of linear models: in linear regression $`X_{\text{data}}\,w\approx y`$, where the rows of the data matrix are the equations and the weights $w$ are the unknowns.
@@ -218,7 +255,8 @@ These correspond exactly to the elementary row operations on the augmented matri
 **Definition 2.3.3.** The first non-zero entry of a row (counting from the left) is called the **pivot** (leading entry, "phần tử cơ sở") of that row. A **reduced echelon matrix** is an echelon matrix in which **every pivot equals $1$**. Example:
 
 ```math
-\begin{bmatrix} 1 & 2 & 3 & 4 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & 1 \end{bmatrix}, \qquad
+\begin{bmatrix} 1 & 2 & 3 & 4 \\ 0 & 1 & 0 & 2 \\ 0 & 0 & 0 & 1 \end{bmatrix}, 
+\quad
 \begin{bmatrix} 1 & 2 & 3 & 4 \\ 0 & 0 & 1 & 2 \\ 0 & 0 & 0 & 0 \end{bmatrix}.
 ```
 
@@ -335,10 +373,30 @@ Hence $`x_1 = -9`$, $`x_2 = 7`$, $`x_3 = -4`$. Solution set: $`\{(-9, 7, -4)\}`$
 Reduced echelon form of the augmented matrix:
 
 ```math
-\left[\begin{array}{cccc|c} 1 & -2 & 0 & 1 & 4 \\ 0 & 0 & 1 & \frac{1}{2} & -\frac{3}{2} \\ 0 & 0 & 0 & 0 & 0 \end{array}\right]
+% \overline{A'} =
+% \left[\begin{array}{cccc|c} 
+% 1 & -2 & 0 & 1 & 4 \\ 
+% 0 & 0 & 1 & \frac{1}{2} & -\frac{3}{2} \\ 
+% 0 & 0 & 0 & 0 & 0 
+% \end{array}\right]
+
+\overline{A'} =
+\left[
+\begin{matrix}
+1 & -2 & 0 & 1 \\
+0 & 0 & 1 & \frac{1}{2} \\
+0 & 0 & 0 & 0
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+4 \\
+-\frac{3}{2} \\
+0
+\end{matrix}
+\right]
 ```
 
-Here $`r(A) = r(\overline{A}) = 2 < 4`$, so the solutions depend on $4 - 2 = 2$ parameters. The pivots lie in columns 1 and 3, so the free variables are $`x_2 = a`$ and $`x_4 = b`$:
+Here $`r(A) = r(\overline{A}) = r(\overline{A'}) = 2 < 4`$, so the solutions depend on $4 - 2 = 2$ parameters. The pivots lie in columns 1 and 3, so the free variables are $`x_2 = a`$ and $`x_4 = b`$:
 
 ```math
 \left\{ \left(4 + 2a - b,\; a,\; -\tfrac{3}{2} - \tfrac{b}{2},\; b\right) \mid a, b \in \mathbb{R} \right\}
@@ -381,45 +439,110 @@ Solution set: $`\{(-9, 7, -4)\}`$. (This is Example 2.2.4 with the equations in 
 *Step 1.* Form the augmented matrix $[A \mid B]$:
 
 ```math
+% \overline{A} = 
+% \left[\begin{array}{cccc|c}
+% 3 & 7 & -7 & 11 & 5 \\
+% 2 & 4 & -6 & 10 & 3 \\
+% 2 & 5 & -4 & 6 & 4
+% \end{array}\right]
+
 \overline{A} = 
-\left[\begin{array}{cccc|c}
-3 & 7 & -7 & 11 & 5 \\
-2 & 4 & -6 & 10 & 3 \\
-2 & 5 & -4 & 6 & 4
-\end{array}\right]
+\left[
+\begin{matrix}
+3 & 7 & -7 & 11 \\
+2 & 4 & -6 & 10 \\
+2 & 5 & -4 & 6
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+5 \\
+3 \\
+4
+\end{matrix}
+\right]
+
 ```
 
 *Step 2.* After $`h_1 \to h_1 - h_2`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{cccc|c} 
+% 1 & 3 & -1 & 1 & 2 \\
+% 2 & 4 & -6 & 10 & 3 \\
+% 2 & 5 & -4 & 6 & 4
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{cccc|c} 
-1 & 3 & -1 & 1 & 2 \\
-2 & 4 & -6 & 10 & 3 \\
-2 & 5 & -4 & 6 & 4
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 3 & -1 & 1 \\
+2 & 4 & -6 & 10 \\
+2 & 5 & -4 & 6
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+3 \\
+4
+\end{matrix}
+\right]
+
+
 ```
 
 *Step 3.* After $`h_2 \to h_2 - 2h_1`$ and $`h_3 \to h_3 - 2h_1`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{cccc|c} 
+% 1 & 3 & -1 & 1 & 2 \\
+% 0 & -2 & -4 & 8 & -1 \\
+% 0 & -1 & -2 & 4 & 0
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{cccc|c} 
-1 & 3 & -1 & 1 & 2 \\
-0 & -2 & -4 & 8 & -1 \\
-0 & -1 & -2 & 4 & 0
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 3 & -1 & 1 \\
+0 & -2 & -4 & 8 \\
+0 & -1 & -2 & 4
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+-1 \\
+0
+\end{matrix}
+\right]
+
 ```
 
 *Step 4.* After $`h_3 \to h_2 - \frac{1}{2}h_2`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{cccc|c} 
+% 1 & 3 & -1 & 1 & 2 \\
+% 0 & -2 & -4 & 8 & -1 \\
+% 0 & 0 & 0 & 0 & \frac{1}{2}
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{cccc|c} 
-1 & 3 & -1 & 1 & 2 \\
-0 & -2 & -4 & 8 & -1 \\
-0 & 0 & 0 & 0 & \frac{1}{2}
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 3 & -1 & 1 \\
+0 & -2 & -4 & 8 \\
+0 & 0 & 0 & 0\vphantom{\frac{1}{2}}
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+-1 \\
+\frac{1}{2}
+\end{matrix}
+\right]
+
 ```
 
 The last row is $`[\,0\ 0\ 0\ 0 \mid \frac{1}{2}\,]`$, with $\frac{1}{2} \neq0$. Since $`r(A) = 2 < r(\overline{A}) = 3`$, the system has **no solution**.
@@ -440,43 +563,95 @@ x_1 + 7x_2 - 4x_3 + 11x_4 = m \\
 *Step 1.* Form the augmented matrix $[A \mid B]$:
 
 ```math
+% \overline{A} = 
+% \left[\begin{array}{cccc|c}
+% 1 & 2 & -1 & 4 & 2 \\
+% 3 & 3 & 0 & 5 & 3 \\
+% 1 & 7 & -4 & 11 & m \\
+% 4 & 8 & -4 & 16 & m + 1
+% \end{array}\right]
+
 \overline{A} = 
-\left[\begin{array}{cccc|c}
-1 & 2 & -1 & 4 & 2 \\
-3 & 3 & 0 & 5 & 3 \\
-1 & 7 & -4 & 11 & m \\
-4 & 8 & -4 & 16 & m + 1
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & -1 & 4 \\
+3 & 3 & 0 & 5 \\
+1 & 7 & -4 & 11 \\
+4 & 8 & -4 & 16
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+3 \\
+m \\
+m + 1
+\end{matrix}
+\right]
+
 ```
 
 *Step 2.* After $`h_2 \to h_2 - 3h_1`$, $`h_3 \to h_3 - h_1`$ and $`h_4 \to h_4 - 4h_1`$:
 
 ```math
+% \overline{A'} = 
+% \left[\begin{array}{cccc|c}
+% 1 & 2 & -1 & 4 & 2 \\
+% 0 & -3 & 3 & -7 & -3 \\
+% 0 & 5 & -3 & 7 & m - 2 \\
+% 0 & 0 & 0 & 0 & m - 7
+% \end{array}\right]
+
 \overline{A'} = 
-\left[\begin{array}{cccc|c}
-1 & 2 & -1 & 4 & 2 \\
-0 & -3 & 3 & -7 & -3 \\
-0 & 5 & -3 & 7 & m - 2 \\
-0 & 0 & 0 & 0 & m - 7
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & -1 & 4 \\
+0 & -3 & 3 & -7 \\
+0 & 5 & -3 & 7 \\
+0 & 0 & 0 & 0
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+-3 \\
+m - 2 \\
+m - 7
+\end{matrix}
+\right]
+
 ```
 
 *Step 3.* After $`h_3 \to h_3 + h_2 - h_1`$ and $`h_2 \to -\frac{1}{3} h_2`$:
 
 ```math
+% \overline{A'} = 
+% \left[\begin{array}{cccc|c}
+% 1 & 2 & -1 & 4 & 2 \\
+% 0 & 1 & -1 & \frac{7}{3} & 1 \\
+% 0 & 0 & 1 & -4 & m - 7 \\
+% 0 & 0 & 0 & 0 & m - 7
+% \end{array}\right]
+
 \overline{A'} = 
-\left[\begin{array}{cccc|c}
-1 & 2 & -1 & 4 & 2 \\
-0 & 1 & -1 & \frac{7}{3} & 1 \\
-0 & 0 & 1 & -4 & m - 7 \\
-0 & 0 & 0 & 0 & m - 7
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & -1 & 4 \\
+0 & 1 & -1 & \frac{7}{3} \\
+0 & 0 & 1 & -4 \\
+0 & 0 & 0 & 0
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+2 \\
+1\vphantom{\frac{7}{3}} \\
+m - 7 \\
+m - 7
+\end{matrix}
+\right]
+
+
 ```
 
 Here $r(A) = r(A') = 3$ for every $m$. The $4 \times 4$ minor made of columns 1, 2, 3 and the constants column, so:
-
-
-
 - If $m \neq 7$: $`r(A) < r(\overline{A}) = r(\overline{A'}) = 4`$, so the system has **no solution**.
 - If $m = 7$: $`r(A) = r(\overline{A}) = r(\overline{A'}) = 3 < 4`$, so there is one free parameter. Setting $`x_4 = t`$:
 
@@ -499,30 +674,80 @@ x + 3y + 9z = 3
 *Step 1.* Form the augmented matrix $[A \mid B]$:
 
 ```math
+% \overline{A} =
+% \left[\begin{array}{ccc|c}
+% 1 & 2 & m^2 & 1 \\
+% 1 & 2 & 4 & 2 \\
+% 1 & 3 & 9 & 3
+% \end{array}\right]
+
 \overline{A} =
-\left[\begin{array}{ccc|c}
-1 & 2 & m^2 & 1 \\
-1 & 2 & 4 & 2 \\
-1 & 3 & 9 & 3
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & m^2 \\
+1 & 2 & 4 \\
+1 & 3 & 9
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 \\
+2 \\
+3
+\end{matrix}
+\right]
+
+
 ```
 
 *Step 2.* After $`h_2 \to h_2 - h_1`$ and $`h_3 \to h_3 - h_1`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{ccc|c}
+% 1 & 2 & m^2 & 1 \\
+% 0 & 0 & 4 - m^2 & 1 \\
+% 0 & 1 & 9 - m^2 & 2
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{ccc|c}
-1 & 2 & m^2 & 1 \\
-0 & 0 & 4 - m^2 & 1 \\
-0 & 1 & 9 - m^2 & 2
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & m^2 \\
+0 & 0 & 4 - m^2 \\
+0 & 1 & 9 - m^2
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 \\
+1 \\
+2
+\end{matrix}
+\right] 
+
+
 ```
 
 *Step 3.* After $`h_2 \leftrightarrow h_3`$. Row reduction of the augmented matrix gives
 
 ```math
+% \overline{A'} = \left[\begin{array}{ccc|c} 1 & 2 & m^2 & 1 \\ 0 & 1 & 9 - m^2 & 2 \\ 0 & 0 & 4 - m^2 & 1 \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{ccc|c} 1 & 2 & m^2 & 1 \\ 0 & 1 & 9 - m^2 & 2 \\ 0 & 0 & 4 - m^2 & 1 \end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & m^2 \\
+0 & 1 & 9 - m^2 \\
+0 & 0 & 4 - m^2
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 \\
+2 \\
+1
+\end{matrix}
+\right] 
+
+
 ```
 
 - If $m^2 = 4$: the last row is $0 = 1$ (no solution). 
@@ -557,34 +782,82 @@ x_1 + 3x_2 - x_3 + x_4 = 0 \\
 *Step 1.* Form the augmented matrix $[A \mid B]$:
 
 ```math
+% \overline{A} =
+% \left[\begin{array}{cccc|c}
+% 1 & 2 & -3 & 5 & 0 \\
+% 1 & 3 & -1 & 1 & 0 \\
+% 2 & 5 & -4 & 6 & 0
+% \end{array}\right]
+
 \overline{A} =
-\left[\begin{array}{cccc|c}
-1 & 2 & -3 & 5 & 0 \\
-1 & 3 & -1 & 1 & 0 \\
-2 & 5 & -4 & 6 & 0
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & -3 & 5 \\
+1 & 3 & -1 & 1 \\
+2 & 5 & -4 & 6
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+0 \\
+0 \\
+0
+\end{matrix}
+\right]
+
 ```
 
 *Step 2.* After $`h_2 \to h_2 - h_1`$ and $`h_3 \to h_3 - 2h_1`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{cccc|c}
+% 1 & 2 & -3 & 5 & 0 \\
+% 0 & 1 & 2 & -4 & 0 \\
+% 0 & 1 & 2 & -4 & 0
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{cccc|c}
-1 & 2 & -3 & 5 & 0 \\
-0 & 1 & 2 & -4 & 0 \\
-0 & 1 & 2 & -4 & 0
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 2 & -3 & 5 \\
+0 & 1 & 2 & -4 \\
+0 & 1 & 2 & -4
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+0 \\
+0 \\
+0
+\end{matrix}
+\right] 
+
 ```
 
 *Step 3.* After $`h_3 \to h_3 - h_2`$ and $`h_1 \to h_1 - 2h_1`$:
 
 ```math
+% \overline{A'} =
+% \left[\begin{array}{cccc|c} 
+% 1 & 0 & -7 & 13 & 0 \\ 
+% 0 & 1 & 2 & -4 & 0 \\ 
+% 0 & 0 & 0 & 0 & 0 
+% \end{array}\right]
+
 \overline{A'} =
-\left[\begin{array}{cccc|c} 
-1 & 0 & -7 & 13 & 0 \\ 
-0 & 1 & 2 & -4 & 0 \\ 
-0 & 0 & 0 & 0 & 0 
-\end{array}\right]
+\left[
+\begin{matrix}
+1 & 0 & -7 & 13 \\
+0 & 1 & 2 & -4 \\
+0 & 0 & 0 & 0
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+0 \\
+0 \\
+0
+\end{matrix}
+\right]
+
 ```
 
 Reduced form of the coefficient matrix:
@@ -592,13 +865,14 @@ Reduced form of the coefficient matrix:
 ```math
 A' =
 \begin{bmatrix} 
-1 & 0 & -7 & 13 & 0 \\ 
-0 & 1 & 2 & -4 & 0 \\ 
-0 & 0 & 0 & 0 & 0 
+1 & 0 & -7 & 13 \\ 
+0 & 1 & 2 & -4 \\ 
+0 & 0 & 0 & 0 
 \end{bmatrix}
+
 ```
 
-So $r(A) = r(A') = 2$ and there are $4 - 2 = 2$ parameters. Set $`x_3 = a`$, $`x_4 = b`$; then $`x_2 = -2a + 4b`$ and $`x_1 = 7a - 13b`$:
+So $r(A) = r(A') = r(\overline{A}) = r(\overline{A'}) = 2 < 4$ and there are $4 - 2 = 2$ parameters. Set $`x_3 = a`$, $`x_4 = b`$; then $`x_2 = -2a + 4b`$ and $`x_1 = 7a - 13b`$:
 
 ```math
 \left\{ (7a - 13b,\; -2a + 4b,\; a,\; b) \mid a, b \in \mathbb{R} \right\}
