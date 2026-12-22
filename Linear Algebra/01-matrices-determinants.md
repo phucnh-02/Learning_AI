@@ -356,6 +356,7 @@ Example:
 \begin{bmatrix} 1 & 3 \\ 2 & 5 \end{bmatrix}^{-1} = \begin{bmatrix} -5 & 3 \\ 2 & -1 \end{bmatrix}.
 ```
 
+
 ### 5.2 Existence and uniqueness
 
 - The inverse, if it exists, is **unique**.
@@ -622,8 +623,6 @@ For a **square** matrix $A$ of order $n$, the following are equivalent:
 ---
 
 ## 7. Cheat sheet and NumPy reference
-
-> This section is **not** from the slides; it maps the theory to code.
 
 | Theory | NumPy |
 |---|---|

@@ -1,5 +1,6 @@
 # Remove folders
 .vscode/*
+AI/*
 Linear Algebra/*
 Calculus/*
 
