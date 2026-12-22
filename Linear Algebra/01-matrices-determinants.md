@@ -389,42 +389,98 @@ A = \begin{bmatrix} 1 & 2 & 3 \\ 0 & 1 & 1 \\ 0 & 2 & 1 \end{bmatrix}.
 
 *Step 1.* Form the augmented matrix $[A \mid I]$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & 2 & 3 & 1 & 0 & 0 \\
 0 & 1 & 1 & 0 & 1 & 0 \\
 0 & 2 & 1 & 0 & 0 & 1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & 2 & 3 \\
+0 & 1 & 1 \\
+0 & 2 & 1 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{matrix}\right]
 ```
 
 *Step 2.* After $`h_3 \to h_3 - 2h_2`$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & 2 & 3 & 1 & 0 & 0 \\
 0 & 1 & 1 & 0 & 1 & 0 \\
 0 & 0 & -1 & 0 & -2 & 1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & 2 & 3 \\
+0 & 1 & 1 \\
+0 & 0 & -1 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & -2 & 1
+\end{matrix}\right]
 ```
 
 *Step 3.* After $`h_1 \to h_1 + 3h_3`$ and $`h_2 \to h_2 + h_3`$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & 2 & 0 & 1 & -6 & 3 \\
 0 & 1 & 0 & 0 & -1 & 1 \\
 0 & 0 & -1 & 0 & -2 & 1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & 2 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & -1 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & -6 & 3 \\
+0 & -1 & 1 \\
+0 & -2 & 1
+\end{matrix}\right]
 ```
 
 *Step 4.* After $`h_1 \to h_1 - 2h_2`$ and $`h_3 \to -h_3`$ the left block is $I$, i.e. $[I \mid A^{-1}]$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & 0 & 0 & 1 & -4 & 1 \\
 0 & 1 & 0 & 0 & -1 & 1 \\
 0 & 0 & 1 & 0 & 2 & -1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & -4 & 1 \\
+0 & -1 & 1 \\
+0 & 2 & -1
+\end{matrix}\right]
 ```
 
 *Conclusion:*
