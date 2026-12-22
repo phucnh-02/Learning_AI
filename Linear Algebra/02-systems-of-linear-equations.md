@@ -533,7 +533,7 @@ Solution set: $`\{(-9, 7, -4)\}`$. (This is Example 2.2.4 with the equations in 
 \begin{matrix}
 1 & 3 & -1 & 1 \\
 0 & -2 & -4 & 8 \\
-0 & 0 & 0 & 0\vphantom{\frac{1}{2}}
+0 & 0 & 0 & 0
 \end{matrix}
 \;\middle\vert\;
 \begin{matrix}
@@ -642,7 +642,7 @@ m - 7
 \;\middle\vert\;
 \begin{matrix}
 2 \\
-1\vphantom{\frac{7}{3}} \\
+1 \\
 m - 7 \\
 m - 7
 \end{matrix}
