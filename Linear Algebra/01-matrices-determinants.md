@@ -499,12 +499,26 @@ A = \begin{bmatrix} 1 & -1 & 2 \\ 3 & -3 & 1 \\ 2 & -2 & -1 \end{bmatrix}.
 
 *Step 1.* Form the augmented matrix $[A \mid I]$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & -1 & 2 & 1 & 0 & 0 \\
 3 & -3 & 1 & 0 & 1 & 0 \\
 2 & -2 & -1 & 0 & 0 & 1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & -1 & 2 \\
+3 & -3 & 1 \\
+2 & -2 & -1 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & 0 & 0 \\
+0 & 1 & 0 \\
+0 & 0 & 1
+\end{matrix}\right]
 ```
 
 *Step 2.* After $`h_2 \to h_2 - 3h_1`$ and $`h_3 \to h_3 - 2h_1`$:
@@ -517,17 +531,45 @@ A = \begin{bmatrix} 1 & -1 & 2 \\ 3 & -3 & 1 \\ 2 & -2 & -1 \end{bmatrix}.
 \end{array}\right]
 ```
 
+```math
+\left[\begin{matrix}
+1 & -1 & 2 \\
+0 & 0 & -5 \\
+0 & 0 & -5 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & 0 & 0 \\
+-3 & 1 & 0 \\
+-2 & 0 & 1
+\end{matrix}\right]
+```
+
 *Step 3.* After $`h_3 \to h_3 - h_2`$:
 
-```math
+<!-- ```math
 \left[\begin{array}{ccc|ccc}
 1 & -1 & 2 & 1 & 0 & 0 \\
 0 & 0 & -5 & -3 & 1 & 0 \\
 0 & 0 & 0 & 1 & -1 & 1
 \end{array}\right]
+``` -->
+
+```math
+\left[\begin{matrix}
+1 & -1 & 2 \\
+0 & 0 & -5 \\
+0 & 0 & 0 
+\end{matrix}
+\;\middle\vert\;
+\begin{matrix}
+1 & 0 & 0 \\
+-3 & 1 & 0 \\
+1 & -1 & 1
+\end{matrix}\right]
 ```
 
-*Conclusion:* the left block has a zero row, so $A^{-1}$ does not exist (columns 1 and 2 are proportional, so $\det A = 0$).
+*Conclusion:* the left block has a zero row, so $A^{-1}$ does not exist (columns 1 and 2 are proportional (tỷ lệ với nhau), so $\det A = 0$).
 
 ### 5.5 Method 2 - adjugate (adjoint) formula
 
